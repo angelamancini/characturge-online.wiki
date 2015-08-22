@@ -1,1 +1,2 @@
-Welcome to the characturge-online wiki!
+Characturge Online Pages
+* [[Charaturge Template Definitions|Characturge Template Definitions]]
