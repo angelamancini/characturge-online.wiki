@@ -88,64 +88,81 @@ The Groups entry specifies names for each trait group. Currently, the number of 
 Trait groups have the most complex information structures associated with them. Many entries are recognized (entries with stars are not normally to be used in templates or set by the user):
 
 **Type**: the type of traits in this group
+
 **Number**: the number of traits
+
 **Traits**: the names of the traits
+
 **TraitLists**:	names of SelectionLists to be used for Trait names
+
 **ValueLists**:	names of SelectionLists to be used for Trait values
+
 **FreebieCost**: the freebie point cost of each dot or trait
+
 **ExperienceNewCost**: the experience point cost for each new trait
+
 **Values**: the current value for each trait, number or text, depending on type	0 or (blank)
+
 **Links**: derive value from specified traits
+
 **InitialLinks**: derive initial-stage value from specified traits
+
 **FreebieLinks**: derive freebie-stage value from specified traits
+
 **ShowHeading**: show the group name as a heading or not
 
 
 and some that are used only with dot-valued traits:
 
 **MaxValues**: the maximum possible value for each trait
+
 **StartValues**: the starting value for each trait
+
 **InitialValues**: the values for each trait in the initial stage	
+
 **FreebieValues**: the values for each trait in the freebie stage	
+
 **ExperienceValues**: the values for each trait in the experience stage	
+
 **HasBoxes**: display boxes under BoxedBigDot traits (number displayed is the same as the current value)
+
 **HasDots**: display dots under BoxedBigDot traits	
+
 **ExperienceDotCost**: the multiplier for the experience point cost of each dot	
+
 **DotsAvailable**: the number of dots available for initial placement	
 
 Type is the most important entry.  It must always be present.  The following types are recognized:
 
 Type=Dots	Basic dot controls.  Trait name appears to the left of the dots.
+
 Type=BigDots	Larger dot controls.  Trait name appears above the dots.
+
 Type=BoxedBigDots	Same as BigDots, only boxes can appear under filled dots.  The boxes and the dots can be turned off and on for individual Traits in the HasBoxes and HasDots entries.
+
 Type=Slots	Single trait name only
+
 Type=DoubleSlots	A trait name on the left, and another trait name in the middle
+
 Type=Merits	A trait and a freebie total modifier.
+
 Type=Health	A name, a modifier, and a box.  Health check boxes with definable labels and numbers
+
 Type=Circle	Traits and a circle of 20 boxes.  The first trait appears right above the circle, the second below it.  Only two traits will be displayed no matter how many are defined.
+
 Type=General	A trait name in large boldface type on the left and a text value right after it
 
-The Number entry is also required and indicates the number of traits (really rows) that appear in the trait group.  In the case of 
-DoubleSlots, there are really two traits per row, but the number parameter still just reflects the number of rows.
-All trait group entries except Type, Number, ShowHeading, and DotsAvailable take compound arguments separated by commas 
-like Values=1,4,3.  These correspond to the individual traits appearing on each line of the trait group.  There should be as many as the 
-Number entry specifies.
-Required numeric compound entries must always have at least one argument.  If fewer arguments are given than expected from the 
-Number entry, the last argument given will be used to supply all the missing arguments.  For example, if Number=4 and Values=1,2,3 the 
-fourth value will be assumed to be 3.
+The Number entry is also required and indicates the number of traits (really rows) that appear in the trait group.  In the case of DoubleSlots, there are really two traits per row, but the number parameter still just reflects the number of rows.
 
-The Links entries are fairly complicated.  Links allows values for Dots, BigDots, or BoxedBigDots type Traits to be determined from the 
-values of other Traits. InitialLinks and FreebieLinks are similar but only applie in their respective stages.  The link definitions for each 
-Trait are separated by commas and the individual link definitions consist of separate terms added together like
+All trait group entries except Type, Number, ShowHeading, and DotsAvailable take compound arguments separated by commas like Values=1,4,3.  These correspond to the individual traits appearing on each line of the trait group.  There should be as many as the Number entry specifies.
 
+Required numeric compound entries must always have at least one argument. If fewer arguments are given than expected from the Number entry, the last argument given will be used to supply all the missing arguments.  For example, if Number=4 and Values=1,2,3 the fourth value will be assumed to be 3.
+
+The Links entries are fairly complicated. Links allows values for Dots, BigDots, or BoxedBigDots type Traits to be determined from the values of other Traits. InitialLinks and FreebieLinks are similar but only applie in their respective stages. The link definitions for each Trait are separated by commas and the individual link definitions consist of separate terms added together like
+```
 Links =  (3;1;2;1)+3,,5+(1;2;2;-2)+(1;2;1;1)
+```
 
+Each term is either a Trait reference like (3;1;2;1) or a constant like 5. The first number in the reference is the `segment number` (starting at 1), the second is the `column number` (1, 2, or 3), the third is the `trait number`, and the fourth is a multiplier. In the above example, the first trait is set to the value of trait (3;1;2) times 1 plus 3, the second is not linked, and the third is set to 5 plus the value of trait (1;2;2) times -2 plus the value of trait (1;2;1) times 1. 
 
-Each term is either a Trait reference like (3;1;2;1) or a constant like 5.  The first number in the reference is the segment number (starting at 1), 
-the second is the column number (1, 2, or 3), the third is the trait number, and the fourth is a multiplier.  In the above example, the first trait is 
-set to the value of trait (3;1;2) times 1 plus 3, the second is not linked, and the third is set to 5 plus the value of trait (1;2;2) times -2 plus the 
-value of trait (1;2;1) times 1. 
-Traits of the type General may also be linked, but the calculated value will appear as text.  Links entries supersede InitialLinks entries. 
-Starting with version 1.10, links can be made to alphabetic trait values which have SelectionLists.  The numerical value associated with such 
-a trait is the index of the value in the selection list.  If the value matches no value in the selection list, it has a value of 0.  This feature can be 
-fairly powerful if used cunningly.
+Traits of the type `General` may also be linked, but the calculated value will appear as text.  Links entries supersede InitialLinks entries. Starting with version 1.10, links can be made to alphabetic trait values which have SelectionLists.  The numerical value associated with such a trait is the index of the value in the selection list.  If the value matches no value in the selection list, it has a value of 0.  This feature can be fairly powerful if used cunningly.
