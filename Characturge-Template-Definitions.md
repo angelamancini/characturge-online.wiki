@@ -1,16 +1,12 @@
 # Characturge Template Definition
 ### _Taken from the help file from Characturge 2.01_
-User-programmable templates are the most unusual, powerful, and complex feature of VtMChar and Characturge.  The definition language 
-is based on that used in the old Windows 3.X .INI profiles, so those familiar with .INI files and the VtMChar 1.X .INI file in particular should find 
-the syntax fairly easy to deal with.
-However, understanding and using this language is only necessary in order to create or modify templates for new character types.  No 
-knowledge of it is needed to use templates that have already been written.  Consequently, this is not going to be an extremely user-friendly 
-description. 
-Note that Characturge 2.X and VtMChar 2.X introduce a new Array mechanism.  This is not yet documented because it's somewhat 
-complicated and I haven't had time to do it yet.  If you want to change the Arrays, follow the examples in the templates. 
-Also note that VtMChar adds extra template-dependent processing.  This logic depends on certain template properties, so the following 
-rules must be adhered to for template creation: 
+User-programmable templates are the most unusual, powerful, and complex feature of VtMChar and Characturge. The definition language is based on that used in the old Windows 3.X .INI profiles, so those familiar with .INI files and the VtMChar 1.X .INI file in particular should find the syntax fairly easy to deal with.
 
+However, understanding and using this language is only necessary in order to create or modify templates for new character types. No knowledge of it is needed to use templates that have already been written. Consequently, this is not going to be an extremely user-friendly description. 
+
+Note that Characturge 2.X and VtMChar 2.X introduce a new Array mechanism. This is not yet documented because it's somewhat complicated and I haven't had time to do it yet.  If you want to change the Arrays, follow the examples in the templates. 
+
+Also note that VtMChar adds extra template-dependent processing. This logic depends on certain template properties, so the following rules must be adhered to for template creation: 
 
 * VtMChar templates must always call the Advantages section by that name, though it can occur in any position but the first.
 * The third column of the Advantages section should not be altered in any way.  
@@ -21,8 +17,7 @@ control the Generation.
 * Column 3 row 1 of the first section is expected to hold the Generation.
 
 
-The file is divided into sections which begin with a name in  square brackets like [Template].  Each section has entries of the form Entry
-=data.  The section ends at the beginning of the next section or at the end of the file.  Example:
+The file is divided into sections which begin with a name in  square brackets like `[Template]`. Each section has entries of the form `Entry=data`. The section ends at the beginning of the next section or at the end of the file.  Example:
 
 ```
 [Template]
@@ -46,33 +41,34 @@ Traits=Strength,Agility,Stamina,Speed
 
 The Template section must always be present.  The following entries are defined for this section:
 
-
-Entry	Description	Default	Min	Max	Nec
-
 **Title**: the title of the character sheet. Example: `Blank`			
+
 **Subtitle**: the subtitle. Example: `the Blanking`			
+
 **Description**: a short description (a few words) which appears on the status line to indicate the currently selected template (not character). If left blank, it uses the Title entry.			
-**Stage**: The Stage entry determines whether the character is in the initial, freebie, or experience stage. Initial Stage: 0. Freebie Stage: 1. Experience Stage: 2. This entry _must_ be in the template
-**Segment1**: the name of the first trait segment. There must be at least one Segment.
-**Segment2**: the name of the second trait segment.		
-**SegmentN**: the name of the Nth trait segment.			
+
+**Stage**: The Stage entry determines whether the character is in the initial, freebie, or experience stage. Initial Stage: 0. Freebie Stage: 1. Experience Stage: 2. This entry must be in the template
+
+**Segment1**: the name of the first trait segment. There must be at least one Segment. (1)
+
+**Segment2**: the name of the second trait segment.	
+
+**SegmentN**: the name of the Nth trait segment. (2)			
+
 **SelectionLists**: names of selection lists.		
 
-SegmentN entries will be read one by one until the next expected segment entry is not found.  For example, if Segment1, Segment2, 
-and Segment4 entries appear, only the first two will be read.  Their order is not significant. In general, the order of entries within a section 
-does not matter.
+1 - Segment1 appears under the titles, Segment2 appears under Segment1, and so on. Only the Segment1 entry is required. Trait segments are groups of traits on the character sheet, Segments will be displayed separated by a horizontal line across the page.
 
-Trait segments are groups of traits on the character sheet,  Segments will be displayed separated by a horizontal line across the page.  
+2 - SegmentN entries will be read one by one until the next expected segment entry is not found. For example, if Segment1, Segment2, and Segment4 entries appear, only the first two will be read. Their order is not significant. In general, the order of entries within a section does not matter.  
 
-Segment1 appears under the titles, Segment2 appears under Segment1, and so on.   Only the Segment1 entry is required.
+The values given to the SegmentN entries are names of the trait segments which constitute the character sheet. The names also identify the sections in which information about the corresponding segment will appear. For instance, in the example above, the first segment is given the name `Abilities`, so the entries defining the Abilities segment will appear in that section. 
 
-The values given to the SegmentN entries are names of the trait segments which constitute the character sheet.  The names also identify the sections in which information about the corresponding segment will appear.  For instance, in the example above, the first segment is given the name  "Abilities", so the entries defining the Abilities segment will appear in that section. 
-
-SelectionLists gives the names of Trait selection lists that can be used in the template.  The lists themselves are defined in the [SelectionLists] section. 
+SelectionLists gives the names of Trait selection lists that can be used in the template. The lists themselves are defined in the [SelectionLists] section. 
 
 The [SelectionLists] section contains entries which have the same names given in the SelectionLists entry of the Template section. 
 
-If SelectionsLists=MoonPhases,Heresies [SelectionLists] entries might be
+If `SelectionsLists=MoonPhases,Heresies` [SelectionLists] entries might be:
+
 ```
 MoonPhases=New,Crescent,Half,Gibbous,Full
 Heresies=Albigensian,Arian,Hussite,Jacobite,Nestorian,Paulican,Waldensian
@@ -80,51 +76,45 @@ Heresies=Albigensian,Arian,Hussite,Jacobite,Nestorian,Paulican,Waldensian
 The following entries are recognized in a segment information section:
 
 **ShowHeading**: show the segment name as a heading or not. Show: 1, Hide: 0
-**HasPriorities**: do the control groups have different dot priorities? Yes: 1. No: 0. Default: 1	
-**DotsAvailable**: the number of dots available for initial placement for the whole segment (overrides DotsAvailable for individual groups if not 0). Default: 0.		
-**Groups**: names of the control groups	(none)	0	2	* (3)
 
-The Groups entry specifies names for each trait group.  Currently, the number of trait groups is always exactly 3.  These are the groups of related traits which appear in each column of the trait segment.  As might be expected, each group gets a section of its own using the name given in the groups entry.  Thus if we have Groups=Physical,Mental,Social there will be sections called [Physical], [Social], and [Mental] 
-specifying information about each trait group.
+**HasPriorities**: do the control groups have different dot priorities? Yes: 1. No: 0. Default: 1	
+
+**DotsAvailable**: the number of dots available for initial placement for the whole segment (overrides DotsAvailable for individual groups if not 0). Default: 0.
+
+**Groups**: names of the control groups.
+
+The Groups entry specifies names for each trait group. Currently, the number of trait groups is always exactly 3.  These are the groups of related traits which appear in each column of the trait segment. As might be expected, each group gets a section of its own using the name given in the groups entry. Thus if we have `Groups=Physical,Mental,Social` there will be sections called `[Physical]`, `[Social]`, and `[Mental]` specifying information about each trait group.
 
 Trait groups have the most complex information structures associated with them. Many entries are recognized (entries with stars are not normally to be used in templates or set by the user):
 
-
-Entry	Description	Default	Min	Max	Nec
-Type	the type of traits in this group	(none)			*
-Number	the number of traits	(none)	0	10	*
-Traits	the names of the traits	(blank)			
-TraitLists	names of SelectionLists to be used for Trait names	(none)			
-ValueLists	names of SelectionLists to be used for Trait values	(none)			
-FreebieCost	the freebie point cost of each dot or trait	0	0	100	
-ExperienceNewCost	the experience point cost for each new trait	0	0	100	
-Values	the current value for each trait, number or text, depending on type	0 or (blank)	0	10	
-Links	derive value from specified traits	(none)	NA	NA	
-InitialLinks	derive initial-stage value from specified traits	(none)	NA	NA	
-FreebieLinks	derive freebie-stage value from specified traits	(none)	NA	NA	
-ShowHeading	show the group name as a heading or not	0	0	1	
+**Type**: the type of traits in this group
+**Number**: the number of traits
+**Traits**: the names of the traits
+**TraitLists**:	names of SelectionLists to be used for Trait names
+**ValueLists**:	names of SelectionLists to be used for Trait values
+**FreebieCost**: the freebie point cost of each dot or trait
+**ExperienceNewCost**: the experience point cost for each new trait
+**Values**: the current value for each trait, number or text, depending on type	0 or (blank)
+**Links**: derive value from specified traits
+**InitialLinks**: derive initial-stage value from specified traits
+**FreebieLinks**: derive freebie-stage value from specified traits
+**ShowHeading**: show the group name as a heading or not
 
 
 and some that are used only with dot-valued traits:
 
-
-Entry	Description	Default	Min	Max	Nec
-MaxValues	the maximum possible value for each trait	(none)	1	10	*
-StartValues	the starting value for each trait	(none)	0	10	*
-InitialValues	the values for each trait in the initial stage	0	0	10	
-FreebieValues	the values for each trait in the freebie stage	0	0	10	
-ExperienceValues	the values for each trait in the experience stage	0	0	10	
-HasBoxes	display boxes under BoxedBigDot traits (number displayed is the same as the current value)	0 or (blank)	0	1	
-HasDots	display dots under BoxedBigDot traits	0 or (blank)	0	1	
-ExperienceDotCost	the multiplier for the experience point cost of each dot	0	0	100	
-DotsAvailable	the number of dots available for initial placement	0	0		
-
-
+**MaxValues**: the maximum possible value for each trait
+**StartValues**: the starting value for each trait
+**InitialValues**: the values for each trait in the initial stage	
+**FreebieValues**: the values for each trait in the freebie stage	
+**ExperienceValues**: the values for each trait in the experience stage	
+**HasBoxes**: display boxes under BoxedBigDot traits (number displayed is the same as the current value)
+**HasDots**: display dots under BoxedBigDot traits	
+**ExperienceDotCost**: the multiplier for the experience point cost of each dot	
+**DotsAvailable**: the number of dots available for initial placement	
 
 Type is the most important entry.  It must always be present.  The following types are recognized:
 
-
-Type Entry Data	Trait Type Description
 Type=Dots	Basic dot controls.  Trait name appears to the left of the dots.
 Type=BigDots	Larger dot controls.  Trait name appears above the dots.
 Type=BoxedBigDots	Same as BigDots, only boxes can appear under filled dots.  The boxes and the dots can be turned off and on for individual Traits in the HasBoxes and HasDots entries.
