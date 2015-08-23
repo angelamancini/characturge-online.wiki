@@ -1,4 +1,3 @@
-# Characturge Template Definition
 ### _Taken from the help file from Characturge 2.01_
 User-programmable templates are the most unusual, powerful, and complex feature of VtMChar and Characturge. The definition language is based on that used in the old Windows 3.X .INI profiles, so those familiar with .INI files and the VtMChar 1.X .INI file in particular should find the syntax fairly easy to deal with.
 
