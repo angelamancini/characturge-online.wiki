@@ -62,6 +62,8 @@ The Template section must always be present.  The following entries are defined 
 
 The values given to the SegmentN entries are names of the trait segments which constitute the character sheet. The names also identify the sections in which information about the corresponding segment will appear. For instance, in the example above, the first segment is given the name `Abilities`, so the entries defining the Abilities segment will appear in that section. 
 
+### Selection Lists
+
 SelectionLists gives the names of Trait selection lists that can be used in the template. The lists themselves are defined in the [SelectionLists] section. 
 
 The [SelectionLists] section contains entries which have the same names given in the SelectionLists entry of the Template section. 
@@ -72,6 +74,9 @@ If `SelectionsLists=MoonPhases,Heresies` [SelectionLists] entries might be:
 MoonPhases=New,Crescent,Half,Gibbous,Full
 Heresies=Albigensian,Arian,Hussite,Jacobite,Nestorian,Paulican,Waldensian
 ```
+
+### Segments
+
 The following entries are recognized in a segment information section:
 
 **ShowHeading**: show the segment name as a heading or not. Show: 1, Hide: 0
@@ -81,6 +86,8 @@ The following entries are recognized in a segment information section:
 **DotsAvailable**: the number of dots available for initial placement for the whole segment (overrides DotsAvailable for individual groups if not 0). Default: 0.
 
 **Groups**: names of the control groups.
+
+### Groups
 
 The Groups entry specifies names for each trait group. Currently, the number of trait groups is always exactly 3.  These are the groups of related traits which appear in each column of the trait segment. As might be expected, each group gets a section of its own using the name given in the groups entry. Thus if we have `Groups=Physical,Mental,Social` there will be sections called `[Physical]`, `[Social]`, and `[Mental]` specifying information about each trait group.
 
@@ -131,6 +138,8 @@ and some that are used only with dot-valued traits:
 
 **DotsAvailable**: the number of dots available for initial placement	
 
+**Trait Types**
+
 Type is the most important entry.  It must always be present.  The following types are recognized:
 
 Type=Dots	Basic dot controls.  Trait name appears to the left of the dots.
@@ -156,6 +165,9 @@ The Number entry is also required and indicates the number of traits (really row
 All trait group entries except Type, Number, ShowHeading, and DotsAvailable take compound arguments separated by commas like Values=1,4,3.  These correspond to the individual traits appearing on each line of the trait group.  There should be as many as the Number entry specifies.
 
 Required numeric compound entries must always have at least one argument. If fewer arguments are given than expected from the Number entry, the last argument given will be used to supply all the missing arguments.  For example, if Number=4 and Values=1,2,3 the fourth value will be assumed to be 3.
+
+
+### Links
 
 The Links entries are fairly complicated. Links allows values for Dots, BigDots, or BoxedBigDots type Traits to be determined from the values of other Traits. InitialLinks and FreebieLinks are similar but only applie in their respective stages. The link definitions for each Trait are separated by commas and the individual link definitions consist of separate terms added together like
 ```
